@@ -608,3 +608,242 @@ async def update_agent_model_rule(
     if denied_models is not None:
         body["denied_models"] = denied_models
     return await client.post("/api/v1/policy/agent-model-rules", body=body)
+
+# ── Read-only endpoints opened to the MCP on 21/12/2026 ──────────────────────
+#
+# The free server exposed 41 of the API's 151 GET routes. These are the rest of
+# the infrastructure, cost and compliance reads; what reads costs nothing in
+# governance, so it belongs in the acquisition hook. Tenant administration,
+# identity, secrets and the training dataset stay out of it on purpose.
+
+
+async def list_alert_rules(rule_type: str | None = None) -> dict:
+    """
+    List Alert Rules
+
+    Args:
+        rule_type: optional (str).
+    """
+    params: dict = {}
+    if rule_type is not None:
+        params["rule_type"] = rule_type
+    return await client.get("/api/v1/alert-rules", params=params)
+
+async def list_alert_channels() -> dict:
+    """
+    List Alert Channels
+
+    Returns the currently configured notification channels (env-vars + DB).
+    """
+    return await client.get("/api/v1/alerts/channels")
+
+async def list_correlated_groups(limit: int | None = None) -> dict:
+    """
+    List Correlated Groups
+
+    Lists correlation groups with summary info.
+
+    Args:
+        limit: optional (int).
+    """
+    params: dict = {}
+    if limit is not None:
+        params["limit"] = limit
+    return await client.get("/api/v1/alerts/correlated", params=params)
+
+async def get_correlated_group(group_id: str, limit: int | None = None) -> dict:
+    """
+    Get Correlated Group
+
+    Returns all alerts belonging to a specific correlation group.
+
+    Args:
+        group_id: required (str).
+        limit: optional (int).
+    """
+    params: dict = {}
+    if limit is not None:
+        params["limit"] = limit
+    return await client.get(f"/api/v1/alerts/correlated/{group_id}", params=params)
+
+async def list_approvals() -> dict:
+    """
+    List Approvals
+
+    Returns all pending approval gates for the caller's org.
+    """
+    return await client.get("/api/v1/approvals")
+
+async def get_approval(gate_id: str) -> dict:
+    """
+    Get Approval
+
+    Returns a specific approval gate (any status) scoped to caller's org.
+
+    Args:
+        gate_id: required (str).
+    """
+    return await client.get(f"/api/v1/approvals/{gate_id}")
+
+async def get_agent_tool_usage(days: int | None = None) -> dict:
+    """
+    Agent Tool Usage
+
+    What this organisation's agent has actually called over the last `days`,
+
+    Args:
+        days: optional (int).
+    """
+    params: dict = {}
+    if days is not None:
+        params["days"] = days
+    return await client.get("/api/v1/audit/agent-tool-usage", params=params)
+
+async def export_audit(format: str | None = None, since: str | None = None, until: str | None = None, action: str | None = None, actor_user_id: str | None = None, limit: int | None = None) -> dict:
+    """
+    Export Audit
+
+    Bulk export of the audit trail for a SIEM or an auditor.
+
+    Args:
+        format: optional (str).
+        since: optional (str).
+        until: optional (str).
+        action: optional (str).
+        actor_user_id: optional (str).
+        limit: optional (int).
+    """
+    params: dict = {}
+    if format is not None:
+        params["format"] = format
+    if since is not None:
+        params["since"] = since
+    if until is not None:
+        params["until"] = until
+    if action is not None:
+        params["action"] = action
+    if actor_user_id is not None:
+        params["actor_user_id"] = actor_user_id
+    if limit is not None:
+        params["limit"] = limit
+    return await client.get("/api/v1/audit/export", params=params)
+
+async def get_audit_public_key() -> dict:
+    """
+    Audit Public Key
+    """
+    return await client.get("/api/v1/audit/public-key")
+
+async def list_ai_act_controls(limit: int | None = None) -> dict:
+    """
+    List Ai Act Controls
+
+    Args:
+        limit: optional (int).
+    """
+    params: dict = {}
+    if limit is not None:
+        params["limit"] = limit
+    return await client.get("/api/v1/compliance/ai-act", params=params)
+
+async def get_ai_act_score() -> dict:
+    """
+    Ai Act Score
+    """
+    return await client.get("/api/v1/compliance/ai-act/score")
+
+async def list_compliance_check_results(control_id: str | None = None, check_id: str | None = None, status: str | None = None, limit: int | None = None) -> dict:
+    """
+    List Compliance Check Results
+
+    List recent compliance check results.
+
+    Args:
+        control_id: optional (str).
+        check_id: optional (str).
+        status: optional (str).
+        limit: optional (int).
+    """
+    params: dict = {}
+    if control_id is not None:
+        params["control_id"] = control_id
+    if check_id is not None:
+        params["check_id"] = check_id
+    if status is not None:
+        params["status"] = status
+    if limit is not None:
+        params["limit"] = limit
+    return await client.get("/api/v1/compliance/check/results", params=params)
+
+async def list_compliance_frameworks() -> dict:
+    """
+    List Frameworks
+
+    List all supported compliance frameworks with metadata.
+    """
+    return await client.get("/api/v1/compliance/controls/frameworks")
+
+async def list_notification_channels() -> dict:
+    """
+    List Channels
+    """
+    return await client.get("/api/v1/notifications/channels")
+
+async def list_notification_deliveries(status: str | None = None, limit: int | None = None) -> dict:
+    """
+    List Deliveries
+
+    Args:
+        status: optional (str).
+        limit: optional (int).
+    """
+    params: dict = {}
+    if status is not None:
+        params["status"] = status
+    if limit is not None:
+        params["limit"] = limit
+    return await client.get("/api/v1/notifications/deliveries", params=params)
+
+async def get_notification_delivery(delivery_id: str) -> dict:
+    """
+    Get Delivery
+
+    Args:
+        delivery_id: required (str).
+    """
+    return await client.get(f"/api/v1/notifications/deliveries/{delivery_id}")
+
+async def list_intervention_receipts(since: str | None = None, until: str | None = None, limit: int | None = None) -> dict:
+    """
+    List Receipts
+
+    One entry per unattended run a trigger started, with an outcome hint
+
+    Args:
+        since: optional (str).
+        until: optional (str).
+        limit: optional (int).
+    """
+    params: dict = {}
+    if since is not None:
+        params["since"] = since
+    if until is not None:
+        params["until"] = until
+    if limit is not None:
+        params["limit"] = limit
+    return await client.get("/api/v1/receipts", params=params)
+
+async def get_intervention_receipt(receipt_id: str, format: str | None = None) -> dict:
+    """
+    Get Receipt
+
+    The receipt: the ask, the mandate, what ran with its read-back verdict,
+
+    Args:
+        receipt_id: required (str).
+        format: optional (str).
+    """
+    params: dict = {}
+    if format is not None:
+        params["format"] = format
+    return await client.get(f"/api/v1/receipts/{receipt_id}", params=params)

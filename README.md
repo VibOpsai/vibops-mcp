@@ -2,7 +2,7 @@
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](https://opensource.org/licenses/MIT)
 [![Python 3.11+](https://img.shields.io/badge/python-3.11+-blue.svg)](https://www.python.org/downloads/)
-[![MCP Tools](https://img.shields.io/badge/MCP_tools-117-58a6ff.svg)](https://github.com/VibOpsai/vibops-mcp)
+[![MCP Tools](https://img.shields.io/badge/MCP_tools-177-58a6ff.svg)](https://github.com/VibOpsai/vibops-mcp)
 [![Tests](https://img.shields.io/badge/tests-4%2C900_passing-brightgreen.svg)]()
 
 The MCP server for **VibOps — The AI Infrastructure Engine**. From code to GPU in one conversation.
@@ -13,7 +13,7 @@ Getting an AI app from code to production on GPUs requires stitching together 9+
 
 ## The solution
 
-`vibops-mcp` connects your AI assistant to VibOps — the engine that clones, builds, deploys, scales, monitors, fixes, and bills your apps and agents on any GPU, any cluster, any cloud. One `pip install`, 117 tools, one conversation.
+`vibops-mcp` connects your AI assistant to VibOps — the engine that clones, builds, deploys, scales, monitors, fixes, and bills your apps and agents on any GPU, any cluster, any cloud. One `pip install`, 177 tools, one conversation.
 
 - **Ship** — clone repos, build containers, deploy models, run Helm/kubectl, trigger pipelines, submit Slurm jobs
 - **Operate** — scale deployments, manage VMs (Proxmox/XO/vSphere/HPE VME), detect and remediate GPU anomalies
@@ -259,6 +259,86 @@ The missing layer between your AI agents and your GPU fleet. Works with any fram
 | `get_chargeback` | Get chargeback breakdown by tenant for a given month |
 | `get_spend_trend` | Get daily GPU spend trend (default: last 30 days) |
 | `get_waste_analysis` | Identify idle GPU resources and cost optimisation opportunities |
+
+### Infrastructure & workload observation (25 tools — read-only)
+
+| Tool | Description |
+|------|-------------|
+| `list_bare_metal_nodes` | List Nodes |
+| `list_action_catalog` | List Catalog |
+| `get_action_history` | Get Action History |
+| `get_top_workloads` | Get Top Workloads |
+| `get_namespace_gpu` | Get Namespace Gpu |
+| `get_pod_gpu` | Get Pod Gpu |
+| `get_workload_gpu` | Get Workload Gpu |
+| `get_last_discovery` | Last Discovery |
+| `get_live_gpu_utilization` | Gpu Utilization Live |
+| `list_gateway_jobs` | Gateway List Jobs |
+| `get_health_predictions` | Get Health Predictions |
+| `get_platform_health` | Health Check |
+| `list_insights` | List Insights |
+| `get_cluster_resource_metrics` | Cluster Resource Metrics |
+| `assess_migration_from_job` | Assess From Job |
+| `list_migration_campaigns` | List Campaigns |
+| `get_migration_campaign` | Get Campaign |
+| `get_migration_next_to_launch` | Next To Launch |
+| `list_pipeline_templates` | List Pipeline Templates |
+| `get_pipeline` | Get Pipeline |
+| `list_recommendations` | List Recommendations |
+| `get_recommendation` | Get Recommendation |
+| `list_workloads` | List Workloads |
+| `get_workload_cost_summary` | Get Workload Cost Summary |
+| `get_workload` | Get Workload |
+
+### Cost & pricing (12 tools — read-only)
+
+| Tool | Description |
+|------|-------------|
+| `cloud_pricing_lookup` | Cloud Pricing Lookup |
+| `list_agent_budgets` | List Agent Budgets |
+| `export_billing` | Billing Export |
+| `get_budget_alerts` | Get Budget Alerts |
+| `list_chargeback_reports` | List Chargeback Reports |
+| `list_inference_logs` | List Inference Logs |
+| `list_llm_backend_rates` | List Backend Rates |
+| `list_vm_chargebacks` | List Vm Chargebacks |
+| `get_vm_chargeback` | Get Vm Chargeback |
+| `get_live_workload_cost` | Live Workload Cost |
+| `list_pricing_rates` | List Rates |
+| `list_vm_rates` | List Vm Rates |
+
+### Compliance, audit & alerting (18 tools — read-only)
+
+| Tool | Description |
+|------|-------------|
+| `list_alert_rules` | List Alert Rules |
+| `list_alert_channels` | List Alert Channels |
+| `list_correlated_groups` | List Correlated Groups |
+| `get_correlated_group` | Get Correlated Group |
+| `list_approvals` | List Approvals |
+| `get_approval` | Get Approval |
+| `get_agent_tool_usage` | Agent Tool Usage |
+| `export_audit` | Export Audit |
+| `get_audit_public_key` | Audit Public Key |
+| `list_ai_act_controls` | List Ai Act Controls |
+| `get_ai_act_score` | Ai Act Score |
+| `list_compliance_check_results` | List Compliance Check Results |
+| `list_compliance_frameworks` | List Frameworks |
+| `list_notification_channels` | List Channels |
+| `list_notification_deliveries` | List Deliveries |
+| `get_notification_delivery` | Get Delivery |
+| `list_intervention_receipts` | List Receipts |
+| `get_intervention_receipt` | Get Receipt |
+
+### GreenOps — energy & carbon (5 tools — read-only)
+
+| Tool | Description |
+|------|-------------|
+| `get_energy_and_carbon` | Period Energy |
+| `export_numecoeval` | Export Numecoeval |
+| `export_sci` | Export Sci |
+| `list_grid_factors` | List Grid Factors |
+| `list_measurement_sources` | Measurement Sources |
 
 ## LLM Inference Proxy
 

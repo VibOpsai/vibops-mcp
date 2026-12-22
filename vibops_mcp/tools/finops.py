@@ -145,3 +145,163 @@ async def get_waste_analysis() -> dict:
     recommended remediation action (scale down, suspend, or reassign).
     """
     return await client.get("/api/v1/finops/waste")
+
+# ── Read-only endpoints opened to the MCP on 21/12/2026 ──────────────────────
+#
+# The free server exposed 41 of the API's 151 GET routes. These are the rest of
+# the infrastructure, cost and compliance reads; what reads costs nothing in
+# governance, so it belongs in the acquisition hook. Tenant administration,
+# identity, secrets and the training dataset stay out of it on purpose.
+
+
+async def cloud_pricing_lookup(provider: str | None = None, instance_type: str | None = None, region: str | None = None, pricing_tier: str | None = None) -> dict:
+    """
+    Cloud Pricing Lookup
+
+    Preview the cloud price for any (provider, instance_type, region, tier)
+
+    Args:
+        provider: required (str).
+        instance_type: required (str).
+        region: required (str).
+        pricing_tier: optional (str).
+    """
+    params: dict = {}
+    if provider is not None:
+        params["provider"] = provider
+    if instance_type is not None:
+        params["instance_type"] = instance_type
+    if region is not None:
+        params["region"] = region
+    if pricing_tier is not None:
+        params["pricing_tier"] = pricing_tier
+    return await client.get("/api/v1/cloud-pricing/lookup", params=params)
+
+async def list_agent_budgets() -> dict:
+    """
+    List Agent Budgets
+
+    List all active agent budgets for this org.
+    """
+    return await client.get("/api/v1/finops/agent-budgets")
+
+async def export_billing(month: str | None = None) -> dict:
+    """
+    Billing Export
+
+    Export a chargeback report as a cryptographically signed document.
+
+    Args:
+        month: required (str).
+    """
+    params: dict = {}
+    if month is not None:
+        params["month"] = month
+    return await client.get("/api/v1/finops/billing/export", params=params)
+
+async def get_budget_alerts() -> dict:
+    """
+    Get Budget Alerts
+
+    Return all budget alerts for this org, newest first.
+    """
+    return await client.get("/api/v1/finops/budget/alerts")
+
+async def list_chargeback_reports() -> dict:
+    """
+    List Chargeback Reports
+
+    Return up to 12 months of chargeback reports for this org.
+    """
+    return await client.get("/api/v1/finops/chargeback")
+
+async def list_inference_logs(page: int | None = None, page_size: int | None = None, agent_id: str | None = None, team: str | None = None, model: str | None = None, endpoint: str | None = None, status_code: str | None = None, period: str | None = None) -> dict:
+    """
+    List Inference Logs
+
+    Paginated list of raw inference log entries with filters.
+
+    Args:
+        page: optional (int).
+        page_size: optional (int).
+        agent_id: optional (str).
+        team: optional (str).
+        model: optional (str).
+        endpoint: optional (str).
+        status_code: optional (str).
+        period: optional (str).
+    """
+    params: dict = {}
+    if page is not None:
+        params["page"] = page
+    if page_size is not None:
+        params["page_size"] = page_size
+    if agent_id is not None:
+        params["agent_id"] = agent_id
+    if team is not None:
+        params["team"] = team
+    if model is not None:
+        params["model"] = model
+    if endpoint is not None:
+        params["endpoint"] = endpoint
+    if status_code is not None:
+        params["status_code"] = status_code
+    if period is not None:
+        params["period"] = period
+    return await client.get("/api/v1/finops/inference-logs", params=params)
+
+async def list_llm_backend_rates() -> dict:
+    """
+    List Backend Rates
+    """
+    return await client.get("/api/v1/finops/llm-backend-rates")
+
+async def list_vm_chargebacks() -> dict:
+    """
+    List Vm Chargebacks
+
+    List all VM chargeback snapshots for this org (up to 12 months).
+    """
+    return await client.get("/api/v1/finops/vm-chargeback")
+
+async def get_vm_chargeback(year: int, month: int) -> dict:
+    """
+    Get Vm Chargeback
+
+    Return VM chargeback snapshot for a given period. 404 if not generated.
+
+    Args:
+        year: required (int).
+        month: required (int).
+    """
+    return await client.get(f"/api/v1/finops/vm-chargeback/{year}/{month}")
+
+async def get_live_workload_cost(cluster: str | None = None) -> dict:
+    """
+    Live Workload Cost
+
+    Real-time cost attribution per running workload.
+
+    Args:
+        cluster: optional (str).
+    """
+    params: dict = {}
+    if cluster is not None:
+        params["cluster"] = cluster
+    return await client.get("/api/v1/finops/workloads/live-cost", params=params)
+
+async def list_pricing_rates() -> dict:
+    """
+    List Rates
+
+    Return all ClusterRates configured for this org, ordered by cluster_name.
+    """
+    return await client.get("/api/v1/pricing/rates")
+
+async def list_vm_rates() -> dict:
+    """
+    List Vm Rates
+
+    Return all VM rates configured for this org.
+    """
+    return await client.get("/api/v1/pricing/vm-rates")

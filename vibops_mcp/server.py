@@ -25,7 +25,7 @@ MCP client configuration (see README.md for where each client reads it):
 from mcp.server.fastmcp import FastMCP
 
 from vibops_mcp import __version__
-from vibops_mcp.tools import observation, actions, config, governance, finops
+from vibops_mcp.tools import observation, actions, config, governance, finops, greenops
 
 mcp = FastMCP(
     name="vibops",
@@ -82,7 +82,7 @@ mcp = FastMCP(
 mcp._mcp_server.version = __version__
 
 
-# ── Observation tools (17) ────────────────────────────────────────────────────
+# ── Observation tools (42) ────────────────────────────────────────────────────
 
 mcp.tool()(observation.list_clusters)
 mcp.tool()(observation.get_cluster_deployments)
@@ -101,7 +101,31 @@ mcp.tool()(observation.list_providers)
 mcp.tool()(observation.list_pipelines)
 mcp.tool()(observation.get_cluster_rate)
 mcp.tool()(observation.list_kubectl_contexts)
-
+mcp.tool()(observation.list_bare_metal_nodes)
+mcp.tool()(observation.list_action_catalog)
+mcp.tool()(observation.get_action_history)
+mcp.tool()(observation.get_top_workloads)
+mcp.tool()(observation.get_namespace_gpu)
+mcp.tool()(observation.get_pod_gpu)
+mcp.tool()(observation.get_workload_gpu)
+mcp.tool()(observation.get_last_discovery)
+mcp.tool()(observation.get_live_gpu_utilization)
+mcp.tool()(observation.list_gateway_jobs)
+mcp.tool()(observation.get_health_predictions)
+mcp.tool()(observation.get_platform_health)
+mcp.tool()(observation.list_insights)
+mcp.tool()(observation.get_cluster_resource_metrics)
+mcp.tool()(observation.assess_migration_from_job)
+mcp.tool()(observation.list_migration_campaigns)
+mcp.tool()(observation.get_migration_campaign)
+mcp.tool()(observation.get_migration_next_to_launch)
+mcp.tool()(observation.list_pipeline_templates)
+mcp.tool()(observation.get_pipeline)
+mcp.tool()(observation.list_recommendations)
+mcp.tool()(observation.get_recommendation)
+mcp.tool()(observation.list_workloads)
+mcp.tool()(observation.get_workload_cost_summary)
+mcp.tool()(observation.get_workload)
 
 # ── Action tools (60) ─────────────────────────────────────────────────────────
 
@@ -186,7 +210,7 @@ mcp.tool()(config.register_gateway)
 mcp.tool()(config.delete_gateway)
 
 
-# ── Governance tools (29) ─────────────────────────────────────────────────────
+# ── Governance tools (47) ─────────────────────────────────────────────────────
 
 # Anomalies
 mcp.tool()(governance.list_anomalies)
@@ -239,9 +263,26 @@ mcp.tool()(governance.push_to_siem)
 # Agent model rules
 mcp.tool()(governance.get_agent_model_rules)
 mcp.tool()(governance.update_agent_model_rule)
+mcp.tool()(governance.list_alert_rules)
+mcp.tool()(governance.list_alert_channels)
+mcp.tool()(governance.list_correlated_groups)
+mcp.tool()(governance.get_correlated_group)
+mcp.tool()(governance.list_approvals)
+mcp.tool()(governance.get_approval)
+mcp.tool()(governance.get_agent_tool_usage)
+mcp.tool()(governance.export_audit)
+mcp.tool()(governance.get_audit_public_key)
+mcp.tool()(governance.list_ai_act_controls)
+mcp.tool()(governance.get_ai_act_score)
+mcp.tool()(governance.list_compliance_check_results)
+mcp.tool()(governance.list_compliance_frameworks)
+mcp.tool()(governance.list_notification_channels)
+mcp.tool()(governance.list_notification_deliveries)
+mcp.tool()(governance.get_notification_delivery)
+mcp.tool()(governance.list_intervention_receipts)
+mcp.tool()(governance.get_intervention_receipt)
 
-
-# ── FinOps tools (8) ─────────────────────────────────────────────────────────
+# ── FinOps tools (20) ─────────────────────────────────────────────────────────
 
 mcp.tool()(finops.get_budget)
 mcp.tool()(finops.get_chargeback)
@@ -251,7 +292,26 @@ mcp.tool()(finops.get_agent_usage)
 mcp.tool()(finops.get_agent_usage_detail)
 mcp.tool()(finops.get_agent_budget)
 mcp.tool()(finops.set_agent_budget)
+mcp.tool()(finops.cloud_pricing_lookup)
+mcp.tool()(finops.list_agent_budgets)
+mcp.tool()(finops.export_billing)
+mcp.tool()(finops.get_budget_alerts)
+mcp.tool()(finops.list_chargeback_reports)
+mcp.tool()(finops.list_inference_logs)
+mcp.tool()(finops.list_llm_backend_rates)
+mcp.tool()(finops.list_vm_chargebacks)
+mcp.tool()(finops.get_vm_chargeback)
+mcp.tool()(finops.get_live_workload_cost)
+mcp.tool()(finops.list_pricing_rates)
+mcp.tool()(finops.list_vm_rates)
 
+# ── GreenOps tools (5) ────────────────────────────────────────────────────
+
+mcp.tool()(greenops.get_energy_and_carbon)
+mcp.tool()(greenops.export_numecoeval)
+mcp.tool()(greenops.export_sci)
+mcp.tool()(greenops.list_grid_factors)
+mcp.tool()(greenops.list_measurement_sources)
 
 # ── Entry point ───────────────────────────────────────────────────────────────
 
