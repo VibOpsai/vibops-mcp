@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "vibops-mcp"
-version = "0.79.9"
+version = "0.80.0"
 description = "VibOps MCP server — read and operate your infrastructure from any MCP-compatible client"
 readme = "README.md"
 license = { text = "MIT" }
